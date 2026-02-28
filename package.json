@@ -1,6 +1,6 @@
 {
   "name": "supadns-js",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bypass blocked DNS for Supabase using DNS-over-HTTPS. Drop-in replacement for createClient.",
 
   "main": "dist/index.js",

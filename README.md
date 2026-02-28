@@ -25,7 +25,7 @@ npm install supadns-js @supabase/supabase-js
 ### Before (standard Supabase)
 
 ```typescript
-import { createClient } from "supabase-js";
+import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   "https://myproject.supabase.co",
