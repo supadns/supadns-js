@@ -19,13 +19,13 @@ SupaDNS is a **drop-in compatibility layer** that:
 ## Quick Start
 
 ```bash
-npm install supadns @supabase/supabase-js
+npm install supadns-js @supabase/supabase-js
 ```
 
 ### Before (standard Supabase)
 
 ```typescript
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "supabase-js";
 
 const supabase = createClient(
   "https://myproject.supabase.co",
@@ -36,7 +36,7 @@ const supabase = createClient(
 ### After (with DNS bypass)
 
 ```typescript
-import { createSmartClient } from "supadns";
+import { createSmartClient } from "supadns-js";
 
 const supabase = createSmartClient(
   "https://myproject.supabase.co",
@@ -94,7 +94,7 @@ Drop-in replacement for `createClient`. Returns a standard `SupabaseClient`.
 A fetch-compatible function with automatic DoH fallback. Useful if you want DNS bypass outside of Supabase.
 
 ```typescript
-import { smartFetch } from "supadns";
+import { smartFetch } from "supadns-js";
 
 const res = await smartFetch("https://myproject.supabase.co/rest/v1/todos");
 ```
@@ -104,7 +104,7 @@ const res = await smartFetch("https://myproject.supabase.co/rest/v1/todos");
 Directly resolve a hostname via DNS-over-HTTPS. Returns an IPv4 address.
 
 ```typescript
-import { resolveDoH } from "supadns";
+import { resolveDoH } from "supadns-js";
 
 const ip = await resolveDoH("myproject.supabase.co");
 // → "104.18.xxx.xxx"
@@ -115,7 +115,7 @@ const ip = await resolveDoH("myproject.supabase.co");
 Custom `https.Agent` for use with libraries that accept an agent option (e.g. axios, got).
 
 ```typescript
-import { SmartAgent } from "supadns";
+import { SmartAgent } from "supadns-js";
 import axios from "axios";
 
 const agent = new SmartAgent();
@@ -148,3 +148,4 @@ const res = await axios.get("https://myproject.supabase.co/rest/v1/todos", {
 ## License
 
 MIT
+
